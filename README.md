@@ -1,5 +1,7 @@
 # Aurelle
 
+[View the live site](https://omkodilkar.github.io/aurelle/)
+
 A responsive fine-jewellery storefront concept built with HTML, CSS and JavaScript.
 
 ## Run locally
