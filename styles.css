@@ -1080,7 +1080,26 @@ button { font: inherit; color: inherit; }
 }
 
 @media (max-width: 420px) {
-  .product-grid { grid-template-columns: minmax(0, 1fr); }
+  :root { --gutter: 16px; --header-h: 56px; }
+
+  .header-inner { gap: 12px; }
+  .icon-btn { width: 38px; height: 38px; }
+  .hero { padding: 28px 0 36px; }
+  .hero-category { margin-bottom: 12px; }
+  .hero-copy h1 { margin-bottom: 14px; }
+  .hero-copy .lede { margin-bottom: 18px; }
+  .hero-actions { gap: 12px; }
+  .hero-figure img { aspect-ratio: 5 / 4; }
+
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-meta { padding: 10px; gap: 2px; }
+  .product-name { line-height: 1.35; }
+  .product-spec { line-height: 1.4; }
+  .product-price { margin-top: 4px; }
+  .tag { top: 6px; left: 6px; padding: 2px 5px; font-size: 10px; }
+
+  .form, .pdp-buy { padding: 16px; }
+  .crumbs { flex-wrap: wrap; }
 }
 
 .product-not-found { display: block; }
