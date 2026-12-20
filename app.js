@@ -413,7 +413,8 @@
     });
   }
 
-  if (pending.length) {
+  if (pending.length && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.documentElement.classList.add("js-reveal");
     window.addEventListener("scroll", onMove, { passive: true });
     window.addEventListener("resize", onMove);
     revealVisible();
