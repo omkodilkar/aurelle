@@ -6,6 +6,7 @@
 
   /* ----- bag drawer (injected once per page) ----- */
   var bagItems = [];
+  var drawerTrigger = null;
   try {
     var savedBag = JSON.parse(window.localStorage.getItem("aurelle-bag") || "[]");
     if (Array.isArray(savedBag)) bagItems = savedBag;
@@ -22,7 +23,7 @@
     var wrap = document.createElement("div");
     wrap.innerHTML =
       '<div class="drawer-backdrop" data-drawer-backdrop hidden></div>' +
-      '<aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true" hidden>' +
+      '<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping bag" aria-hidden="true" hidden>' +
         '<div class="drawer-head">' +
           '<h2>Your bag</h2>' +
           '<button class="icon-btn" type="button" aria-label="Close bag" data-drawer-close>' +
@@ -97,8 +98,10 @@
     var backdrop = document.querySelector("[data-drawer-backdrop]");
     if (!drawer) return;
 
+    if (drawer.hidden) drawerTrigger = document.activeElement;
     renderDrawer();
     drawer.hidden = false;
+    document.body.classList.add("bag-open");
     drawer.setAttribute("aria-hidden", "false");
     if (backdrop) backdrop.hidden = false;
     document.querySelectorAll(".bag-btn").forEach(function (b) {
@@ -111,14 +114,17 @@
   function closeDrawer() {
     var drawer = document.getElementById("cart-drawer");
     var backdrop = document.querySelector("[data-drawer-backdrop]");
-    if (!drawer) return;
+    if (!drawer || drawer.hidden) return;
 
     drawer.hidden = true;
+    document.body.classList.remove("bag-open");
     drawer.setAttribute("aria-hidden", "true");
     if (backdrop) backdrop.hidden = true;
     document.querySelectorAll(".bag-btn").forEach(function (b) {
       b.setAttribute("aria-expanded", "false");
     });
+    if (drawerTrigger && drawerTrigger.isConnected) drawerTrigger.focus();
+    drawerTrigger = null;
   }
 
   buildDrawer();
@@ -140,11 +146,31 @@
       saveBag();
       updateCount();
       renderDrawer();
+      var next = document.querySelector("[data-remove]") || document.querySelector("[data-drawer-close]");
+      if (next) next.focus();
     }
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeDrawer();
+    var drawer = document.getElementById("cart-drawer");
+    if (!drawer || drawer.hidden) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeDrawer();
+    } else if (e.key === "Tab") {
+      var focusable = Array.prototype.slice.call(drawer.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), select:not([disabled])"))
+        .filter(function (el) { return el.getClientRects().length > 0; });
+      if (!focusable.length) return;
+      var first = focusable[0];
+      var last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !drawer.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !drawer.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
   });
 
   function updateCount() {

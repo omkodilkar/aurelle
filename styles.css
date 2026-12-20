@@ -923,6 +923,8 @@ button { font: inherit; color: inherit; }
 
 /* ---------- cart drawer ---------- */
 
+body.bag-open { overflow: hidden; }
+
 .drawer-backdrop {
   position: fixed;
   inset: 0;
