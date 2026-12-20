@@ -49,7 +49,7 @@
       body.innerHTML =
         '<div class="empty-state empty-state-tight">' +
           '<p class="empty-title">Your bag is empty</p>' +
-          '<p class="empty-note">Nothing picked yet. Start with the case.</p>' +
+          '<p class="empty-note">Browse the collection to add a piece.</p>' +
           '<a class="btn btn-ghost" href="collection.html">Browse all pieces</a>' +
         '</div>';
       if (foot) foot.hidden = true;
@@ -208,7 +208,7 @@
         return;
       }
 
-      status.textContent = "Request received — the bench replies within one working day.";
+      status.textContent = "Preview only. Your request has not been sent.";
       form.reset();
     });
   }
