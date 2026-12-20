@@ -250,6 +250,56 @@
     applyFilter();
   }
 
+  /* ----- product details from the selected piece ----- */
+  var productForm = document.querySelector("[data-buy-form]");
+  var catalog = window.aurelleCatalog || [];
+  var selectedId = new URLSearchParams(window.location.search).get("piece") || "signet-ruby-ring";
+  var selectedPiece = catalog.find(function (piece) { return piece.id === selectedId; });
+
+  if (productForm && !selectedPiece) {
+    var article = document.querySelector(".pdp");
+    article.classList.add("product-not-found");
+    article.innerHTML = '<div class="empty-state"><h1>Piece not found</h1><p>Return to the collection to choose another piece.</p><a class="btn" href="collection.html">View collection</a></div>';
+  } else if (productForm && selectedPiece && selectedPiece.id !== "signet-ruby-ring") {
+    document.title = selectedPiece.name + " — Aurelle";
+    document.querySelector(".crumbs [aria-current]").textContent = selectedPiece.name;
+    document.querySelector(".pdp-info h1").textContent = selectedPiece.name;
+    document.querySelector(".pdp-price").textContent = selectedPiece.price;
+    document.querySelector(".pdp-desc").textContent = selectedPiece.description;
+    var image = document.querySelector(".pdp-main img");
+    image.src = selectedPiece.image.replace(/w=\d+/, "w=1000");
+    image.alt = selectedPiece.alt;
+    document.querySelector(".pdp-thumbs").hidden = true;
+    var specs = document.querySelector(".spec-list");
+    specs.innerHTML = "";
+    [["Material", selectedPiece.spec], ["Availability", "Made to order · 3–4 weeks"]].forEach(function (pair) {
+      var row = document.createElement("div");
+      var term = document.createElement("dt");
+      var detail = document.createElement("dd");
+      term.textContent = pair[0];
+      detail.textContent = pair[1];
+      row.append(term, detail);
+      specs.appendChild(row);
+    });
+    var sizeField = productForm.querySelector(".field");
+    var sizeLabel = sizeField.querySelector("label");
+    var sizeSelect = sizeField.querySelector("select");
+    if (selectedPiece.category !== "rings") {
+      if (selectedPiece.category === "earrings") {
+        sizeField.hidden = true;
+        sizeSelect.value = "";
+      } else {
+        sizeLabel.textContent = "Length";
+        var lengths = selectedPiece.category === "bracelets" ? ["17 cm", "19 cm", "21 cm"] : ["38 cm", "42 cm", "46 cm"];
+        sizeSelect.innerHTML = "";
+        lengths.forEach(function (length, i) {
+          sizeSelect.add(new Option(length, length, false, i === 1));
+        });
+      }
+    }
+    productForm.querySelector("button[type=submit]").textContent = "Add to bag — " + selectedPiece.price;
+  }
+
   /* ----- product gallery: swap main image ----- */
   var thumbs = document.querySelectorAll(".pdp-thumbs .thumb");
   var mainImg = document.querySelector(".pdp-main img");
@@ -283,8 +333,8 @@
 
       if (typeof window.aurelleAddToBag === "function") {
         window.aurelleAddToBag({
-          name: "Signet Ruby Ring",
-          price: "£1,480",
+          name: selectedPiece ? selectedPiece.name : "Signet Ruby Ring",
+          price: selectedPiece ? selectedPiece.price : "£1,480",
           size: size
         });
       }

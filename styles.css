@@ -1103,3 +1103,5 @@ button { font: inherit; color: inherit; }
 @media (max-width: 420px) {
   .product-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+.product-not-found { display: block; }
