@@ -4,6 +4,134 @@
 (function () {
   "use strict";
 
+  /* ----- bag drawer (injected once per page) ----- */
+  var bagItems = [];
+
+  function buildDrawer() {
+    if (document.getElementById("cart-drawer")) return;
+
+    var wrap = document.createElement("div");
+    wrap.innerHTML =
+      '<div class="drawer-backdrop" data-drawer-backdrop hidden></div>' +
+      '<aside class="cart-drawer" id="cart-drawer" aria-label="Shopping bag" aria-hidden="true" hidden>' +
+        '<div class="drawer-head">' +
+          '<h2>Your bag</h2>' +
+          '<button class="icon-btn" type="button" aria-label="Close bag" data-drawer-close>' +
+            '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="drawer-body" data-drawer-body></div>' +
+        '<div class="drawer-foot" data-drawer-foot hidden>' +
+          '<div class="drawer-total"><span>Subtotal</span><span data-drawer-total>£0</span></div>' +
+          '<button class="btn btn-accent" type="button">Checkout</button>' +
+          '<p class="drawer-note">Made-to-order pieces ship in 3–4 weeks.</p>' +
+        '</div>' +
+      '</aside>';
+    while (wrap.firstChild) document.body.appendChild(wrap.firstChild);
+  }
+
+  function renderDrawer() {
+    var body = document.querySelector("[data-drawer-body]");
+    var foot = document.querySelector("[data-drawer-foot]");
+    var totalEl = document.querySelector("[data-drawer-total]");
+    if (!body) return;
+
+    if (!bagItems.length) {
+      body.innerHTML =
+        '<div class="empty-state empty-state-tight">' +
+          '<p class="empty-title">Your bag is empty</p>' +
+          '<p class="empty-note">Nothing picked yet. Start with the case.</p>' +
+          '<a class="btn btn-ghost" href="collection.html">Browse all pieces</a>' +
+        '</div>';
+      if (foot) foot.hidden = true;
+      return;
+    }
+
+    body.innerHTML = bagItems.map(function (item, i) {
+      return '<div class="bag-row">' +
+        '<span class="bag-row-main"><strong>' + item.name + '</strong>' +
+        '<span class="bag-row-spec">Size ' + item.size + '</span></span>' +
+        '<span class="bag-row-price">' + item.price + '</span>' +
+        '<button class="bag-remove" type="button" data-remove="' + i + '" aria-label="Remove ' + item.name + '">Remove</button>' +
+      '</div>';
+    }).join("");
+
+    var sum = bagItems.reduce(function (n, item) {
+      return n + Number(item.price.replace(/[^0-9]/g, ""));
+    }, 0);
+
+    if (totalEl) totalEl.textContent = "£" + sum.toLocaleString("en-GB");
+    if (foot) foot.hidden = false;
+  }
+
+  function openDrawer() {
+    var drawer = document.getElementById("cart-drawer");
+    var backdrop = document.querySelector("[data-drawer-backdrop]");
+    if (!drawer) return;
+
+    renderDrawer();
+    drawer.hidden = false;
+    drawer.setAttribute("aria-hidden", "false");
+    if (backdrop) backdrop.hidden = false;
+    document.querySelectorAll(".bag-btn").forEach(function (b) {
+      b.setAttribute("aria-expanded", "true");
+    });
+    var close = drawer.querySelector("[data-drawer-close]");
+    if (close) close.focus();
+  }
+
+  function closeDrawer() {
+    var drawer = document.getElementById("cart-drawer");
+    var backdrop = document.querySelector("[data-drawer-backdrop]");
+    if (!drawer) return;
+
+    drawer.hidden = true;
+    drawer.setAttribute("aria-hidden", "true");
+    if (backdrop) backdrop.hidden = true;
+    document.querySelectorAll(".bag-btn").forEach(function (b) {
+      b.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  buildDrawer();
+
+  document.querySelectorAll(".bag-btn").forEach(function (btn) {
+    btn.addEventListener("click", openDrawer);
+  });
+
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-drawer-close]") ||
+        e.target.closest("[data-drawer-backdrop]")) {
+      closeDrawer();
+      return;
+    }
+
+    var remove = e.target.closest("[data-remove]");
+    if (remove) {
+      bagItems.splice(Number(remove.dataset.remove), 1);
+      updateCount();
+      renderDrawer();
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeDrawer();
+  });
+
+  function updateCount() {
+    document.querySelectorAll("[data-cart-count]").forEach(function (el) {
+      el.textContent = String(bagItems.length);
+    });
+  }
+
+  window.aurelleAddToBag = function (item) {
+    bagItems.push(item);
+    updateCount();
+    openDrawer();
+  };
+
+  updateCount();
+
   /* ----- mobile menu ----- */
   var menuBtn = document.querySelector(".menu-btn");
   var mobileNav = document.getElementById("mobile-nav");
