@@ -6,6 +6,15 @@
 
   /* ----- bag drawer (injected once per page) ----- */
   var bagItems = [];
+  try {
+    var savedBag = JSON.parse(window.localStorage.getItem("aurelle-bag") || "[]");
+    if (Array.isArray(savedBag)) bagItems = savedBag;
+  } catch (error) { /* The bag still works when storage is unavailable. */ }
+
+  function saveBag() {
+    try { window.localStorage.setItem("aurelle-bag", JSON.stringify(bagItems)); }
+    catch (error) { /* Keep the current bag in memory. */ }
+  }
 
   function buildDrawer() {
     if (document.getElementById("cart-drawer")) return;
@@ -23,7 +32,7 @@
         '<div class="drawer-body" data-drawer-body></div>' +
         '<div class="drawer-foot" data-drawer-foot hidden>' +
           '<div class="drawer-total"><span>Subtotal</span><span data-drawer-total>£0</span></div>' +
-          '<button class="btn btn-accent" type="button">Checkout</button>' +
+          '<a class="btn btn-accent" href="index.html#contact">Arrange a fitting</a>' +
           '<p class="drawer-note">Made-to-order pieces ship in 3–4 weeks.</p>' +
         '</div>' +
       '</aside>';
@@ -47,17 +56,36 @@
       return;
     }
 
-    body.innerHTML = bagItems.map(function (item, i) {
-      return '<div class="bag-row">' +
-        '<span class="bag-row-main"><strong>' + item.name + '</strong>' +
-        '<span class="bag-row-spec">Size ' + item.size + '</span></span>' +
-        '<span class="bag-row-price">' + item.price + '</span>' +
-        '<button class="bag-remove" type="button" data-remove="' + i + '" aria-label="Remove ' + item.name + '">Remove</button>' +
-      '</div>';
-    }).join("");
+    body.innerHTML = "";
+    bagItems.forEach(function (item, i) {
+      var row = document.createElement("div");
+      row.className = "bag-row";
+      var main = document.createElement("span");
+      main.className = "bag-row-main";
+      var name = document.createElement("strong");
+      name.textContent = item.name;
+      main.appendChild(name);
+      if (item.detail) {
+        var detail = document.createElement("span");
+        detail.className = "bag-row-spec";
+        detail.textContent = item.detail;
+        main.appendChild(detail);
+      }
+      var price = document.createElement("span");
+      price.className = "bag-row-price";
+      price.textContent = item.price;
+      var remove = document.createElement("button");
+      remove.className = "bag-remove";
+      remove.type = "button";
+      remove.dataset.remove = String(i);
+      remove.setAttribute("aria-label", "Remove " + item.name);
+      remove.textContent = "Remove";
+      row.append(main, price, remove);
+      body.appendChild(row);
+    });
 
     var sum = bagItems.reduce(function (n, item) {
-      return n + Number(item.price.replace(/[^0-9]/g, ""));
+      return n + Number(String(item.price).replace(/[^0-9]/g, ""));
     }, 0);
 
     if (totalEl) totalEl.textContent = "£" + sum.toLocaleString("en-GB");
@@ -109,6 +137,7 @@
     var remove = e.target.closest("[data-remove]");
     if (remove) {
       bagItems.splice(Number(remove.dataset.remove), 1);
+      saveBag();
       updateCount();
       renderDrawer();
     }
@@ -126,6 +155,7 @@
 
   window.aurelleAddToBag = function (item) {
     bagItems.push(item);
+    saveBag();
     updateCount();
     openDrawer();
   };
@@ -336,7 +366,8 @@
         window.aurelleAddToBag({
           name: selectedPiece ? selectedPiece.name : "Signet Ruby Ring",
           price: selectedPiece ? selectedPiece.price : "£1,480",
-          size: size
+          detail: selectedPiece && selectedPiece.category === "earrings" ? "Pair" :
+            (selectedPiece && selectedPiece.category !== "rings" ? "Length: " : "Ring size: ") + size
         });
       }
 
