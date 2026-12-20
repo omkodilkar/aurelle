@@ -705,34 +705,31 @@ button { font: inherit; color: inherit; }
 
 .filter-bar {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-bottom: 16px;
+  gap: 24px;
+  overflow-x: auto;
   border-bottom: 1px solid var(--line);
   margin-bottom: 8px;
+  scrollbar-width: thin;
 }
 
 .filter-btn {
-  padding: 7px 14px;
-  font-size: 13px;
+  flex: 0 0 auto;
+  padding: 10px 0;
+  font-size: 14px;
   font-weight: 500;
   color: var(--ink-2);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-sm);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
   cursor: pointer;
-  transition: color var(--t), border-color var(--t), background-color var(--t);
+  transition: color var(--t), border-color var(--t);
 }
 
-.filter-btn:hover {
-  color: var(--ink);
-  border-color: var(--line-strong);
-}
-
+.filter-btn:hover,
 .filter-btn.is-active {
-  color: #fff;
-  background: var(--ink);
-  border-color: var(--ink);
+  color: var(--ink);
+  border-bottom-color: var(--accent);
 }
 
 .collection-search {
@@ -1098,6 +1095,7 @@ button { font: inherit; color: inherit; }
   .product-price { margin-top: 4px; }
   .tag { top: 6px; left: 6px; padding: 2px 5px; font-size: 10px; }
 
+  .filter-bar { gap: 18px; }
   .form, .pdp-buy { padding: 16px; }
   .crumbs { flex-wrap: wrap; }
 }
