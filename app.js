@@ -183,7 +183,7 @@
     });
   }
 
-  /* ----- collection filter ----- */
+  /* ----- collection search and category filters ----- */
   var filterBar = document.querySelector(".filter-bar");
   var grid = document.querySelector("[data-product-grid]");
 
@@ -192,44 +192,62 @@
     var countEl = document.querySelector("[data-result-count]");
     var emptyEl = document.querySelector("[data-empty-state]");
     var resetBtn = document.querySelector("[data-reset-filter]");
+    var searchForm = document.querySelector(".collection-search");
+    var searchInput = document.getElementById("collection-query");
+    var params = new URLSearchParams(window.location.search);
+    var category = params.get("category") || "all";
+    var query = params.get("search") || "";
+    var filterButtons = Array.prototype.slice.call(filterBar.querySelectorAll(".filter-btn"));
+    if (!filterButtons.some(function (b) { return b.dataset.filter === category; })) category = "all";
+    if (searchInput) searchInput.value = query;
 
-    var applyFilter = function (value) {
+    function applyFilter() {
       var shown = 0;
-
+      var term = query.trim().toLowerCase();
       cards.forEach(function (card) {
-        var match = value === "all" || card.dataset.category === value;
+        var match = (category === "all" || card.dataset.category === category) &&
+          (!term || card.textContent.toLowerCase().indexOf(term) !== -1);
         card.classList.toggle("is-hidden", !match);
         if (match) shown++;
       });
-
-      if (countEl) {
-        countEl.textContent = "Showing " + shown + " of " + cards.length + " pieces";
-      }
-      if (emptyEl) {
-        emptyEl.hidden = shown !== 0;
-        grid.hidden = shown === 0;
-      }
-    };
+      filterButtons.forEach(function (button) {
+        var active = button.dataset.filter === category;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      if (countEl) countEl.textContent = "Showing " + shown + " of " + cards.length + " pieces";
+      if (emptyEl) emptyEl.hidden = shown !== 0;
+      grid.hidden = shown === 0;
+    }
 
     filterBar.addEventListener("click", function (e) {
       var btn = e.target.closest(".filter-btn");
       if (!btn) return;
-
-      filterBar.querySelectorAll(".filter-btn").forEach(function (b) {
-        var active = b === btn;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-pressed", String(active));
-      });
-
-      applyFilter(btn.dataset.filter);
+      category = btn.dataset.filter;
+      applyFilter();
     });
 
-    if (resetBtn) {
-      resetBtn.addEventListener("click", function () {
-        var allBtn = filterBar.querySelector('[data-filter="all"]');
-        if (allBtn) allBtn.click();
+    if (searchForm && searchInput) {
+      searchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        query = searchInput.value;
+        applyFilter();
       });
+      searchInput.addEventListener("input", function () {
+        query = searchInput.value;
+        applyFilter();
+      });
+      if (params.has("search")) searchInput.focus();
     }
+
+    if (resetBtn) resetBtn.addEventListener("click", function () {
+      category = "all";
+      query = "";
+      if (searchInput) searchInput.value = "";
+      applyFilter();
+      if (searchInput) searchInput.focus();
+    });
+    applyFilter();
   }
 
   /* ----- product gallery: swap main image ----- */

@@ -25,9 +25,9 @@
     </nav>
 
     <div class="header-actions">
-      <button class="icon-btn" type="button" aria-label="Search">
+      <a class="icon-btn" href="collection.html?search=" aria-label="Search collection">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      </button>
+      </a>
       <button class="icon-btn bag-btn" type="button" aria-label="Open bag" aria-controls="cart-drawer" aria-expanded="false">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
         <span class="bag-count" data-cart-count>0</span>
@@ -67,7 +67,15 @@
         <button class="filter-btn" type="button" data-filter="bespoke" aria-pressed="false">Bespoke</button>
       </div>
 
-      <p class="result-count" data-result-count>Showing 8 of 8 pieces</p>
+      <form class="collection-search" role="search" action="collection.html" method="get">
+        <label for="collection-query">Search pieces</label>
+        <div class="search-fields">
+          <input id="collection-query" name="search" type="search" placeholder="Name or material">
+          <button class="btn btn-ghost" type="submit">Search</button>
+        </div>
+      </form>
+
+      <p class="result-count" aria-live="polite" data-result-count>Showing 8 of 8 pieces</p>
 
       <ul class="product-grid reveal" data-product-grid>
         <li class="product-card" data-category="rings">
@@ -179,9 +187,9 @@
       </ul>
 
       <div class="empty-state" data-empty-state hidden>
-        <p class="empty-title">Nothing in that case yet</p>
-        <p class="empty-note">No pieces match this filter. The bench adds new work every month.</p>
-        <button class="btn btn-ghost" type="button" data-reset-filter>Show all pieces</button>
+        <p class="empty-title">No matching pieces</p>
+        <p class="empty-note">Try another search or clear the filters.</p>
+        <button class="btn btn-ghost" type="button" data-reset-filter>Clear search and filters</button>
       </div>
 
     </div>
@@ -198,9 +206,9 @@
     <nav aria-label="Shop">
       <h3>Shop</h3>
       <a href="collection.html">All pieces</a>
-      <a href="collection.html">Rings</a>
-      <a href="collection.html">Necklaces</a>
-      <a href="collection.html">Earrings</a>
+      <a href="collection.html?category=rings">Rings</a>
+      <a href="collection.html?category=necklaces">Necklaces</a>
+      <a href="collection.html?category=earrings">Earrings</a>
     </nav>
     <nav aria-label="Help">
       <h3>Help</h3>
