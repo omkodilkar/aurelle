@@ -215,7 +215,82 @@
     </div>
   </section>
 
+  <section class="section" id="contact" aria-labelledby="contact-title">
+    <div class="shell contact-grid">
+      <div class="reveal">
+        <h2 id="contact-title">Book a fitting</h2>
+        <p class="lede">Come to the bench in Clerkenwell or send your measurements by post. We reply within one working day.</p>
+        <address class="contact-lines">
+          <span>44 Britton Street, Clerkenwell, London EC1M 5UJ</span>
+          <a href="mailto:bench@aurelle.example">bench@aurelle.example</a>
+          <a href="tel:+442071234567">+44 20 7123 4567</a>
+        </address>
+      </div>
+
+      <form class="form reveal" novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-piece">Piece of interest</label>
+          <select id="f-piece" name="piece">
+            <option>Signet Ruby Ring</option>
+            <option>Halo Stud Pair</option>
+            <option>Ribbon Band</option>
+            <option>Drop Necklace</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-note">Notes</label>
+          <textarea id="f-note" name="note" rows="4" placeholder="Ring size, deadline, stone questions"></textarea>
+        </div>
+        <button class="btn btn-accent" type="submit">Request a fitting</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
 </main>
+
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>
+      <span class="wordmark">Aurelle</span>
+      <p class="footer-note">Jewellery atelier, Clerkenwell. Made to order since 2019.</p>
+    </div>
+    <nav aria-label="Shop">
+      <h3>Shop</h3>
+      <a href="collection.html">All pieces</a>
+      <a href="collection.html">Rings</a>
+      <a href="collection.html">Necklaces</a>
+      <a href="collection.html">Earrings</a>
+    </nav>
+    <nav aria-label="Help">
+      <h3>Help</h3>
+      <a href="#contact">Book a fitting</a>
+      <a href="#contact">Sizing guide</a>
+      <a href="#contact">Repairs</a>
+      <a href="#contact">Shipping &amp; returns</a>
+    </nav>
+    <nav aria-label="Studio">
+      <h3>Studio</h3>
+      <a href="#atelier">The atelier</a>
+      <a href="#lookbook">Lookbook</a>
+      <a href="#contact">Contact</a>
+      <a href="#contact">Hallmarking</a>
+    </nav>
+  </div>
+  <div class="shell footer-base">
+    <span>&copy; 2026 Aurelle Ltd.</span>
+    <span class="footer-mono">Registered in England — 11884021</span>
+  </div>
+</footer>
 
 <script src="app.js"></script>
 </body>

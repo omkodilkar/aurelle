@@ -24,6 +24,37 @@
     });
   }
 
+  /* ----- fitting form: inline status, no navigation ----- */
+  var form = document.querySelector(".form");
+
+  if (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var status = form.querySelector(".form-status");
+      var name = form.querySelector("#f-name");
+      var email = form.querySelector("#f-email");
+
+      status.classList.remove("is-error");
+
+      if (!name.value.trim()) {
+        status.textContent = "Add a name so we know who to reply to.";
+        status.classList.add("is-error");
+        name.focus();
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        status.textContent = "That email address looks incomplete.";
+        status.classList.add("is-error");
+        email.focus();
+        return;
+      }
+
+      status.textContent = "Request received — the bench replies within one working day.";
+      form.reset();
+    });
+  }
+
   /* ----- reveal: opacity fade only, no movement ----- */
   var reveals = document.querySelectorAll(".reveal");
 
