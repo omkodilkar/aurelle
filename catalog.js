@@ -6,8 +6,8 @@ window.aurelleCatalog = [
     "category": "rings",
     "spec": "18k gold · burmese ruby",
     "price": "£1,480",
-    "image": "https://images.pexels.com/photos/16853521/pexels-photo-16853521.jpeg?auto=compress&cs=tinysrgb&w=700",
-    "alt": "Gold ring with ruby accents",
+    "image": "https://images.pexels.com/photos/15351791/pexels-photo-15351791.jpeg?auto=compress&cs=tinysrgb&w=700",
+    "alt": "Gold ring with a red gemstone on dark stone",
     "description": "A low-set signet with a Burmese ruby set flush into the face. The brushed shank is filed by hand in solid gold."
   },
   {
@@ -16,8 +16,8 @@ window.aurelleCatalog = [
     "category": "earrings",
     "spec": "18k gold · 0.4ct total",
     "price": "£960",
-    "image": "https://images.pexels.com/photos/40436152/pexels-photo-40436152.jpeg?auto=compress&cs=tinysrgb&w=700",
-    "alt": "Gold ring and earring close up",
+    "image": "https://images.pexels.com/photos/35961143/pexels-photo-35961143.jpeg?auto=compress&cs=tinysrgb&w=700",
+    "alt": "Gold and diamond stud earrings on a dark surface",
     "description": "A pair of gold studs with a fine halo setting. The close-set profile keeps the stones near the ear."
   },
   {
@@ -26,8 +26,8 @@ window.aurelleCatalog = [
     "category": "rings",
     "spec": "18k gold · brushed finish",
     "price": "£620",
-    "image": "https://images.pexels.com/photos/19815780/pexels-photo-19815780.jpeg?auto=compress&cs=tinysrgb&w=700",
-    "alt": "Gold rings and bracelet on white satin",
+    "image": "https://images.pexels.com/photos/17069421/pexels-photo-17069421.jpeg?auto=compress&cs=tinysrgb&w=700",
+    "alt": "Simple gold ring in close-up",
     "description": "A softly folded band with a brushed gold surface. The open curve catches the light along its edges."
   },
   {
@@ -36,19 +36,19 @@ window.aurelleCatalog = [
     "category": "necklaces",
     "spec": "18k gold · freshwater pearl",
     "price": "£1,120",
-    "image": "https://images.pexels.com/photos/29502924/pexels-photo-29502924.jpeg?auto=compress&cs=tinysrgb&w=700",
-    "alt": "Gold jewellery set with necklace and earrings",
+    "image": "https://images.pexels.com/photos/38909336/pexels-photo-38909336.jpeg?auto=compress&cs=tinysrgb&w=700",
+    "alt": "Gold necklace with a pearl pendant",
     "description": "A freshwater pearl hangs from a fine gold chain, with a simple setting that leaves the pearl visible."
   },
   {
-    "id": "onyx-cuff",
-    "name": "Onyx Cuff",
+    "id": "gold-bracelet",
+    "name": "Gold Bracelet",
     "category": "bracelets",
-    "spec": "18k gold · blackened detail",
+    "spec": "18k gold · polished finish",
     "price": "£1,640",
-    "image": "https://images.pexels.com/photos/15491661/pexels-photo-15491661.jpeg?auto=compress&cs=tinysrgb&w=700",
-    "alt": "Gold bracelet with onyx stones",
-    "description": "A solid gold cuff with dark onyx details and a clean, open back."
+    "image": "https://images.pexels.com/photos/12194339/pexels-photo-12194339.jpeg?auto=compress&cs=tinysrgb&w=700",
+    "alt": "Gold bracelet in close-up",
+    "description": "A polished gold bracelet with a clean, understated profile."
   },
   {
     "id": "link-bracelet",
@@ -56,8 +56,8 @@ window.aurelleCatalog = [
     "category": "bracelets",
     "spec": "18k gold · 19 cm",
     "price": "£1,350",
-    "image": "https://images.pexels.com/photos/30720989/pexels-photo-30720989.jpeg?auto=compress&cs=tinysrgb&w=700",
-    "alt": "Gold bracelet and rings on a hand",
+    "image": "https://images.pexels.com/photos/35270147/pexels-photo-35270147.jpeg?auto=compress&cs=tinysrgb&w=700",
+    "alt": "Gold chain link bracelet on display",
     "description": "A linked gold bracelet with a smooth finish and a secure clasp."
   },
   {
@@ -66,8 +66,8 @@ window.aurelleCatalog = [
     "category": "necklaces",
     "spec": "18k gold · 42 cm",
     "price": "£890",
-    "image": "https://images.pexels.com/photos/32610505/pexels-photo-32610505.jpeg?auto=compress&cs=tinysrgb&w=700",
-    "alt": "Gold chains with gemstones",
+    "image": "https://images.pexels.com/photos/14111394/pexels-photo-14111394.jpeg?auto=compress&cs=tinysrgb&w=700",
+    "alt": "Gold chain necklace on a white surface",
     "description": "A fine yellow gold chain, made in a 42 cm length for an everyday layered fit."
   },
   {
@@ -76,8 +76,8 @@ window.aurelleCatalog = [
     "category": "earrings",
     "spec": "18k gold · akoya pearl",
     "price": "£1,050",
-    "image": "https://images.pexels.com/photos/8182311/pexels-photo-8182311.jpeg?auto=compress&cs=tinysrgb&w=700",
-    "alt": "Gold jewellery with pearls",
+    "image": "https://images.pexels.com/photos/23495777/pexels-photo-23495777.jpeg?auto=compress&cs=tinysrgb&w=700",
+    "alt": "Gold earrings with pearls",
     "description": "A pair of akoya pearl drops in simple gold settings."
   }
 ];

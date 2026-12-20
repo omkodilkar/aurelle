@@ -269,7 +269,8 @@
     var image = document.querySelector(".pdp-main img");
     image.src = selectedPiece.image.replace(/w=\d+/, "w=1000");
     image.alt = selectedPiece.alt;
-    document.querySelector(".pdp-thumbs").hidden = true;
+    var thumbnails = document.querySelector(".pdp-thumbs");
+    if (thumbnails) thumbnails.hidden = true;
     var specs = document.querySelector(".spec-list");
     specs.innerHTML = "";
     [["Material", selectedPiece.spec], ["Availability", "Made to order · 3–4 weeks"]].forEach(function (pair) {
