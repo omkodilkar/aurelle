@@ -104,6 +104,52 @@
     }
   }
 
+  /* ----- product gallery: swap main image ----- */
+  var thumbs = document.querySelectorAll(".pdp-thumbs .thumb");
+  var mainImg = document.querySelector(".pdp-main img");
+
+  if (thumbs.length && mainImg) {
+    thumbs.forEach(function (thumb) {
+      thumb.addEventListener("click", function () {
+        var img = thumb.querySelector("img");
+        if (!img) return;
+
+        mainImg.src = img.src.replace(/w=\d+/, "w=1000");
+        mainImg.alt = img.alt;
+
+        thumbs.forEach(function (t) {
+          var active = t === thumb;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-pressed", String(active));
+        });
+      });
+    });
+  }
+
+  /* ----- add to bag ----- */
+  var buyForm = document.querySelector("[data-buy-form]");
+
+  if (buyForm) {
+    buyForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var status = buyForm.querySelector("[data-buy-status]");
+      var size = buyForm.querySelector("#size").value;
+
+      if (typeof window.aurelleAddToBag === "function") {
+        window.aurelleAddToBag({
+          name: "Signet Ruby Ring",
+          price: "£1,480",
+          size: size
+        });
+      }
+
+      if (status) {
+        status.classList.remove("is-error");
+        status.textContent = "Added to the bag — size " + size + ".";
+      }
+    });
+  }
+
   /* ----- reveal: opacity fade only, no movement ----- */
   var reveals = document.querySelectorAll(".reveal");
 
