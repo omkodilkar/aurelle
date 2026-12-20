@@ -278,21 +278,45 @@
     });
   }
 
-  /* ----- reveal: opacity fade only, no movement ----- */
-  var reveals = document.querySelectorAll(".reveal");
+  /* ----- reveal: opacity fade only, no movement -----
+     Scroll-position check instead of IntersectionObserver so the
+     state is deterministic (works in background tabs too). */
+  var reveals = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  var pending = reveals.slice();
+  var ticking = false;
 
-  if (reveals.length && "IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    }, { rootMargin: "0px 0px -8% 0px" });
+  function revealVisible() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
 
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add("is-visible"); });
+    pending = pending.filter(function (el) {
+      if (el.classList.contains("is-visible")) return false;
+      var rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.92 && rect.bottom > 0) {
+        el.classList.add("is-visible");
+        return false;
+      }
+      return true;
+    });
+
+    if (!pending.length) {
+      window.removeEventListener("scroll", onMove);
+      window.removeEventListener("resize", onMove);
+    }
+  }
+
+  function onMove() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(function () {
+      ticking = false;
+      revealVisible();
+    });
+  }
+
+  if (pending.length) {
+    window.addEventListener("scroll", onMove, { passive: true });
+    window.addEventListener("resize", onMove);
+    revealVisible();
+    window.addEventListener("load", revealVisible);
   }
 })();
