@@ -55,6 +55,55 @@
     });
   }
 
+  /* ----- collection filter ----- */
+  var filterBar = document.querySelector(".filter-bar");
+  var grid = document.querySelector("[data-product-grid]");
+
+  if (filterBar && grid) {
+    var cards = Array.prototype.slice.call(grid.querySelectorAll(".product-card"));
+    var countEl = document.querySelector("[data-result-count]");
+    var emptyEl = document.querySelector("[data-empty-state]");
+    var resetBtn = document.querySelector("[data-reset-filter]");
+
+    var applyFilter = function (value) {
+      var shown = 0;
+
+      cards.forEach(function (card) {
+        var match = value === "all" || card.dataset.category === value;
+        card.classList.toggle("is-hidden", !match);
+        if (match) shown++;
+      });
+
+      if (countEl) {
+        countEl.textContent = "Showing " + shown + " of " + cards.length + " pieces";
+      }
+      if (emptyEl) {
+        emptyEl.hidden = shown !== 0;
+        grid.hidden = shown === 0;
+      }
+    };
+
+    filterBar.addEventListener("click", function (e) {
+      var btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+
+      filterBar.querySelectorAll(".filter-btn").forEach(function (b) {
+        var active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+
+      applyFilter(btn.dataset.filter);
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", function () {
+        var allBtn = filterBar.querySelector('[data-filter="all"]');
+        if (allBtn) allBtn.click();
+      });
+    }
+  }
+
   /* ----- reveal: opacity fade only, no movement ----- */
   var reveals = document.querySelectorAll(".reveal");
 

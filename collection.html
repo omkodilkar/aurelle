@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Pieces — Aurelle</title>
+<meta name="description" content="The full Aurelle case: rings, necklaces, earrings and bracelets made to order in solid gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="wordmark" href="index.html">Aurelle</a>
+
+    <nav class="nav" aria-label="Primary">
+      <a href="collection.html" aria-current="page">Shop</a>
+      <a href="index.html#atelier">Atelier</a>
+      <a href="index.html#lookbook">Lookbook</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" type="button" aria-label="Search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      </button>
+      <button class="icon-btn bag-btn" type="button" aria-label="Open bag" aria-controls="cart-drawer" aria-expanded="false">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="bag-count" data-cart-count>0</span>
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+    <a href="collection.html">Shop</a>
+    <a href="index.html#atelier">Atelier</a>
+    <a href="index.html#lookbook">Lookbook</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="page-head">
+    <div class="shell">
+      <h1>All pieces</h1>
+      <p class="lede">Fourteen pieces in the case. Everything is made to order — allow three to four weeks from fitting.</p>
+    </div>
+  </section>
+
+  <section class="section section-flush" aria-label="Products">
+    <div class="shell">
+
+      <div class="filter-bar reveal" role="group" aria-label="Filter by category">
+        <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="rings" aria-pressed="false">Rings</button>
+        <button class="filter-btn" type="button" data-filter="necklaces" aria-pressed="false">Necklaces</button>
+        <button class="filter-btn" type="button" data-filter="earrings" aria-pressed="false">Earrings</button>
+        <button class="filter-btn" type="button" data-filter="bracelets" aria-pressed="false">Bracelets</button>
+        <button class="filter-btn" type="button" data-filter="bespoke" aria-pressed="false">Bespoke</button>
+      </div>
+
+      <p class="result-count" data-result-count>Showing 8 of 8 pieces</p>
+
+      <ul class="product-grid reveal" data-product-grid>
+        <li class="product-card" data-category="rings">
+          <a href="product.html">
+            <span class="product-media">
+              <img src="https://images.pexels.com/photos/16853521/pexels-photo-16853521.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gold ring with ruby accents" width="700" height="875" loading="lazy">
+              <span class="tag">Made to order</span>
+            </span>
+            <span class="product-meta">
+              <span class="product-name">Signet Ruby Ring</span>
+              <span class="product-spec">18k gold · burmese ruby</span>
+              <span class="product-price">£1,480</span>
+            </span>
+          </a>
+        </li>
+
+        <li class="product-card" data-category="earrings">
+          <a href="product.html">
+            <span class="product-media">
+              <img src="https://images.pexels.com/photos/40436152/pexels-photo-40436152.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gold ring and earring close up" width="700" height="875" loading="lazy">
+            </span>
+            <span class="product-meta">
+              <span class="product-name">Halo Stud Pair</span>
+              <span class="product-spec">18k gold · 0.4ct total</span>
+              <span class="product-price">£960</span>
+            </span>
+          </a>
+        </li>
+
+        <li class="product-card" data-category="rings">
+          <a href="product.html">
+            <span class="product-media">
+              <img src="https://images.pexels.com/photos/19815780/pexels-photo-19815780.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gold rings and bracelet on white satin" width="700" height="875" loading="lazy">
+              <span class="tag">Last one</span>
+            </span>
+            <span class="product-meta">
+              <span class="product-name">Ribbon Band</span>
+              <span class="product-spec">18k gold · brushed finish</span>
+              <span class="product-price">£620</span>
+            </span>
+          </a>
+        </li>
+
+        <li class="product-card" data-category="necklaces">
+          <a href="product.html">
+            <span class="product-media">
+              <img src="https://images.pexels.com/photos/29502924/pexels-photo-29502924.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gold jewellery set with necklace and earrings" width="700" height="875" loading="lazy">
+            </span>
+            <span class="product-meta">
+              <span class="product-name">Drop Necklace</span>
+              <span class="product-spec">18k gold · freshwater pearl</span>
+              <span class="product-price">£1,120</span>
+            </span>
+          </a>
+        </li>
+
+        <li class="product-card" data-category="bracelets">
+          <a href="product.html">
+            <span class="product-media">
+              <img src="https://images.pexels.com/photos/15491661/pexels-photo-15491661.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gold bracelet with onyx stones" width="700" height="875" loading="lazy">
+            </span>
+            <span class="product-meta">
+              <span class="product-name">Onyx Cuff</span>
+              <span class="product-spec">18k gold · blackened detail</span>
+              <span class="product-price">£1,640</span>
+            </span>
+          </a>
+        </li>
+
+        <li class="product-card" data-category="bracelets">
+          <a href="product.html">
+            <span class="product-media">
+              <img src="https://images.pexels.com/photos/30720989/pexels-photo-30720989.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gold bracelet and rings on a hand" width="700" height="875" loading="lazy">
+            </span>
+            <span class="product-meta">
+              <span class="product-name">Link Bracelet</span>
+              <span class="product-spec">18k gold · 19 cm</span>
+              <span class="product-price">£1,350</span>
+            </span>
+          </a>
+        </li>
+
+        <li class="product-card" data-category="necklaces">
+          <a href="product.html">
+            <span class="product-media">
+              <img src="https://images.pexels.com/photos/32610505/pexels-photo-32610505.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gold chains with gemstones" width="700" height="875" loading="lazy">
+            </span>
+            <span class="product-meta">
+              <span class="product-name">Chain No. 04</span>
+              <span class="product-spec">18k gold · 42 cm</span>
+              <span class="product-price">£890</span>
+            </span>
+          </a>
+        </li>
+
+        <li class="product-card" data-category="earrings">
+          <a href="product.html">
+            <span class="product-media">
+              <img src="https://images.pexels.com/photos/8182311/pexels-photo-8182311.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Gold jewellery with pearls" width="700" height="875" loading="lazy">
+              <span class="tag">Made to order</span>
+            </span>
+            <span class="product-meta">
+              <span class="product-name">Pearl Drop Pair</span>
+              <span class="product-spec">18k gold · akoya pearl</span>
+              <span class="product-price">£1,050</span>
+            </span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="empty-state" data-empty-state hidden>
+        <p class="empty-title">Nothing in that case yet</p>
+        <p class="empty-note">No pieces match this filter. The bench adds new work every month.</p>
+        <button class="btn btn-ghost" type="button" data-reset-filter>Show all pieces</button>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div>
+      <span class="wordmark">Aurelle</span>
+      <p class="footer-note">Jewellery atelier, Clerkenwell. Made to order since 2019.</p>
+    </div>
+    <nav aria-label="Shop">
+      <h3>Shop</h3>
+      <a href="collection.html">All pieces</a>
+      <a href="collection.html">Rings</a>
+      <a href="collection.html">Necklaces</a>
+      <a href="collection.html">Earrings</a>
+    </nav>
+    <nav aria-label="Help">
+      <h3>Help</h3>
+      <a href="index.html#contact">Book a fitting</a>
+      <a href="index.html#contact">Sizing guide</a>
+      <a href="index.html#contact">Repairs</a>
+      <a href="index.html#contact">Shipping &amp; returns</a>
+    </nav>
+    <nav aria-label="Studio">
+      <h3>Studio</h3>
+      <a href="index.html#atelier">The atelier</a>
+      <a href="index.html#lookbook">Lookbook</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#contact">Hallmarking</a>
+    </nav>
+  </div>
+  <div class="shell footer-base">
+    <span>&copy; 2026 Aurelle Ltd.</span>
+    <span class="footer-mono">Registered in England — 11884021</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
